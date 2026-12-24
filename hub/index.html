@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#121212" />
+    <title>Mino OTA · Stella//Corp</title>
+    <link rel="stylesheet" href="/app.css" />
+    <script defer src="/app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="row wrap">
+        <strong>STELLA<span>//</span>CORP</strong><b class="model">ESP32-C3 SuperMini</b
+        ><span class="right network">Rede local</span><button id="logout" hidden>Sair</button>
+      </div>
+    </header>
+    <main class="wrap">
+      <section id="entry">
+        <div class="poster">
+          <div class="illustration">
+            <svg
+              class="pcb"
+              viewBox="0 0 440 350"
+              aria-hidden="true"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <defs>
+                <pattern id="dots" width="5" height="5" patternUnits="userSpaceOnUse">
+                  <circle cx="2" cy="2" r="1.15" fill="#161616" />
+                </pattern>
+                <pattern
+                  id="stripe"
+                  width="6"
+                  height="6"
+                  patternUnits="userSpaceOnUse"
+                  patternTransform="rotate(42)"
+                >
+                  <path stroke="#191919" stroke-width="2" d="M0 0V6" />
+                </pattern>
+                <g id="pad" stroke="#151515" stroke-width="2">
+                  <rect x="-9" y="-10" width="18" height="20" rx="4" fill="#ff766b" />
+                  <circle r="5.4" fill="#151515" />
+                  <circle r="3.3" fill="#ffaca2" />
+                </g>
+                <g id="rail">
+                  <use href="#pad" y="0" />
+                  <use href="#pad" y="31" />
+                  <use href="#pad" y="62" />
+                  <use href="#pad" y="93" />
+                  <use href="#pad" y="124" />
+                  <use href="#pad" y="155" />
+                  <use href="#pad" y="186" />
+                  <use href="#pad" y="217" />
+                </g>
+                <g id="pins" fill="#ff766b">
+                  <rect width="3.5" height="9" x="0" />
+                  <rect width="3.5" height="9" x="6" />
+                  <rect width="3.5" height="9" x="12" />
+                  <rect width="3.5" height="9" x="18" />
+                  <rect width="3.5" height="9" x="24" />
+                  <rect width="3.5" height="9" x="30" />
+                  <rect width="3.5" height="9" x="36" />
+                  <rect width="3.5" height="9" x="42" />
+                  <rect width="3.5" height="9" x="48" />
+                  <rect width="3.5" height="9" x="54" />
+                </g>
+                <g id="switch" stroke="#ff766b" stroke-width="2.4">
+                  <rect width="30" height="26" />
+                  <circle cx="15" cy="13" r="8" />
+                  <circle cx="15" cy="13" r="4" fill="#ff766b" />
+                </g>
+              </defs>
+              <path d="M0 0H440V350H0Z" fill="url(#dots)" opacity=".3" />
+              <g stroke="#141414" fill="none" stroke-width="2.2">
+                <path
+                  d="M0 60H83L160 137M0 72H78L154 148M0 84H73L148 159M0 96H68L142 170M440 267H368L309 208M440 279H363L298 214M440 291H358L286 219M440 303H353L279 229"
+                />
+                <path d="M440 63H365L275 153M0 267H81L163 185" stroke-width="5" />
+                <path
+                  class="bus"
+                  d="M0 267H81L163 185M275 153L365 63H440"
+                  stroke="#fff0d9"
+                  stroke-width="3"
+                />
+              </g>
+              <g transform="translate(220 175) rotate(-24) translate(-101 -133)">
+                <rect
+                  x="11"
+                  y="14"
+                  width="202"
+                  height="266"
+                  rx="13"
+                  fill="url(#stripe)"
+                  stroke="#161616"
+                  stroke-width="3"
+                />
+                <rect
+                  width="202"
+                  height="266"
+                  rx="13"
+                  fill="#161616"
+                  stroke="#161616"
+                  stroke-width="6"
+                />
+                <rect x="3" y="3" width="196" height="260" rx="10" fill="none" stroke="#ff766b" />
+                <use href="#rail" x="15" y="24" />
+                <use href="#rail" x="187" y="24" />
+                <g stroke="#ff766b" stroke-width="1.5" fill="none">
+                  <path
+                    d="M25 55H40L76 91M25 86H46L62 102M25 117H65M25 148H44L70 122M25 179H42L70 151M25 210H40L54 196M25 241H38L58 221H79M177 55H160L126 89M177 86H150L134 102M177 117H140M177 148H154L138 132M177 179H156L136 159M177 210H163L144 191M177 241H165L147 223H128M77 146V162L88 173V216M85 146V160L96 171V215M124 146V162L114 172V211M117 146V160L107 170V216"
+                  />
+                </g>
+                <g fill="#ff766b">
+                  <rect x="65" y="15" width="72" height="20" />
+                  <rect x="33" y="12" width="12" height="21" />
+                  <rect x="158" y="12" width="12" height="21" />
+                  <rect x="89" y="47" width="23" height="10" />
+                  <rect x="69" y="47" width="12" height="10" />
+                  <rect x="119" y="47" width="12" height="10" />
+                </g>
+                <path
+                  d="M78 14V36M124 14V36M38 16V29M164 16V29"
+                  stroke="#161616"
+                  stroke-width="4"
+                />
+                <use href="#pins" x="73" y="65" />
+                <use href="#pins" x="73" y="142" />
+                <use href="#pins" transform="translate(58 135) rotate(-90)" />
+                <use href="#pins" transform="translate(135 135) rotate(-90)" />
+                <rect
+                  x="66"
+                  y="73"
+                  width="70"
+                  height="70"
+                  fill="#171717"
+                  stroke="#ff766b"
+                  stroke-width="2"
+                />
+                <circle cx="74" cy="81" r="2.6" fill="#ff766b" />
+                <text
+                  x="101"
+                  y="119"
+                  font-size="30"
+                  text-anchor="middle"
+                  font-weight="900"
+                  fill="#ff766b"
+                >
+                  C3
+                </text>
+                <use href="#switch" x="40" y="174" />
+                <use href="#switch" x="132" y="174" />
+                <path d="M71 212H131V265H71Z" fill="#ff766b" stroke="#161616" stroke-width="4" />
+                <path d="M79 215V255M123 215V255" stroke="#161616" stroke-width="3" />
+                <rect
+                  x="68"
+                  y="253"
+                  width="66"
+                  height="16"
+                  rx="7"
+                  fill="#ff766b"
+                  stroke="#161616"
+                  stroke-width="3"
+                />
+                <path stroke="#161616" stroke-width="6" stroke-linecap="round" d="M77 261H125" />
+              </g>
+            </svg>
+          </div>
+          <div class="legend"><b>ESP32-C3</b><span>SuperMini</span></div>
+        </div>
+        <form id="login">
+          <h1>Mino <span>OTA</span></h1>
+          <p>Monitore as placas da bancada e escolha qual delas vai receber o próximo firmware.</p>
+          <label for="key">Chave de administrador</label
+          ><input
+            id="key"
+            aria-describedby="loginError"
+            type="password"
+            autocomplete="current-password"
+            required
+          /><button class="primary" id="enter">
+            Entrar no painel
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12H21M13 4L21 12L13 20" /></svg>
+          </button>
+          <p id="loginError" role="alert"></p>
+        </form>
+      </section>
+      <section id="panel" hidden>
+        <div class="row toolbar">
+          <h1>Minhas <span>placas</span></h1>
+          <span id="counts"></span><button class="right" id="refresh">Atualizar</button
+          ><button id="add" class="primary">Cadastrar placa</button>
+        </div>
+        <div class="grid">
+          <section class="fleet">
+            <div id="boards"></div>
+            <section id="empty" hidden>
+              <h2>Primeira placa</h2>
+              <p>
+                Conecte a placa por USB para ler o MAC Wi-Fi. Use esse endereço em
+                <b>Cadastrar placa</b> e grave o token gerado junto com os dados da rede.
+              </p>
+            </section>
+            <div id="library">
+              <h3>Firmware disponível</h3>
+              <div id="catalog"></div>
+            </div>
+          </section>
+          <p id="hint" hidden>
+            Selecione uma placa para ver o sinal, o histórico e as opções de envio.
+          </p>
+          <aside id="detail" hidden>
+            <div class="identity">
+              <div>
+                <h2 id="title"></h2>
+                <code id="address"></code>
+              </div>
+              <strong id="mode"></strong>
+            </div>
+            <section class="signal">
+              <div class="row">
+                <h3>Sinal Wi-Fi</h3>
+                <strong class="right" id="rssi"></strong>
+              </div>
+              <svg
+                id="plot"
+                aria-label="Sinal em dBm por amostra"
+                role="img"
+                viewBox="0 0 320 66"
+                preserveAspectRatio="none"
+              ></svg
+              ><small id="range"></small>
+            </section>
+            <dl id="metrics"></dl>
+            <div class="actions">
+              <section>
+                <h3>Aplicação A</h3>
+                <label for="images">Firmware assinado</label
+                ><select id="images"></select
+                ><button class="primary" id="deploy" disabled>Revisar envio</button>
+                <p id="reason"></p>
+              </section>
+              <section>
+                <h3>Nova imagem</h3>
+                <label for="file">Arquivo de firmware (.bin)</label>
+                <div class="choose">
+                  <input id="file" type="file" accept=".bin" /><span id="filename"
+                    >Escolher arquivo</span
+                  >
+                </div>
+                <button id="verify" disabled>Verificar assinatura</button>
+              </section>
+            </div>
+            <h3>Histórico de atualizações</h3>
+            <div id="jobs"></div>
+            <button id="cancel" hidden>Cancelar ordem</button>
+            <hr />
+            <button id="revoke" class="danger">Revogar acesso da placa</button>
+          </aside>
+        </div>
+      </section>
+      <footer class="row">
+        <b>MINO <span>//</span> OTA</b><span class="right">ESP-IDF 5.5.7 · ABI 2</span>
+      </footer>
+      <dialog id="enrol" aria-labelledby="registerTitle">
+        <h2 id="registerTitle">Cadastrar placa</h2>
+        <form id="create">
+          <label for="name">Nome do projeto ou da placa</label
+          ><input required maxlength="48" id="name" /><label for="mac">MAC Wi-Fi da placa</label
+          ><input
+            required
+            id="mac"
+            placeholder="00:00:00:00:00:00"
+            maxlength="17"
+            spellcheck="false"
+          /><button class="primary" id="save">Gerar token individual</button>
+        </form>
+        <div id="credentials" hidden>
+          <p>Copie agora para o provisionamento USB. O token não será exibido novamente.</p>
+          <label for="issued">Token da placa</label
+          ><input id="issued" autocomplete="off" spellcheck="false" readonly />
+        </div>
+        <button id="close">Fechar</button>
+      </dialog>
+      <dialog id="confirm" aria-labelledby="action">
+        <h2 id="action"></h2>
+        <p id="summary"></p>
+        <button id="back">Voltar</button>
+        <button class="primary" id="approve">Confirmar envio</button>
+      </dialog>
+      <div id="notice" hidden role="alert"></div>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,12 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")/.."
+case "$1" in
+  recovery) dir=build-factory; factory=ON; ver=1; image=mino-recovery-v2;;
+  app) dir=build; factory=OFF; ver=${2:?Informe a versão numérica}; image=mino-app-v2;;
+  *) exit 2;;
+esac
+[ -f signing.pem ] || { echo 'Chave signing.pem ausente' >&2; exit 1; }
+tools/idf idf.py -B "$dir" -DSDKCONFIG="/work/$dir/sdkconfig" -DMINO_FACTORY:BOOL="$factory" -DMINO_VERSION="$ver" build
+python3 tests/check_build.py "$dir" "$ver"
+tools/idf espsecure.py verify_signature -v 2 -k signing.pem "$dir/$image.bin"

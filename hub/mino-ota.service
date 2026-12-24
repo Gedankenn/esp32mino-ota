@@ -1,0 +1,20 @@
+[Unit]
+Description=Mino OTA - LAN only
+After=network-online.target
+StartLimitIntervalSec=0
+
+[Service]
+WorkingDirectory=%h/mino-ota
+ExecStart=%h/.local/share/mino-ota/venv/bin/python -m uvicorn server:production --factory --no-proxy-headers --no-access-log --host 192.168.5.245 --port 8144 --ssl-keyfile %h/.config/mino-ota/tls.key --ssl-certfile %h/.config/mino-ota/tls.pem --limit-concurrency 32
+Restart=always
+RestartSec=10
+UMask=0077
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=%h/.local/share/mino-ota/data
+InaccessiblePaths=%h/.config/mino-ota/ca.key %h/Projects/esp32mino-ota/signing.pem
+
+[Install]
+WantedBy=default.target

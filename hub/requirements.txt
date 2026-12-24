@@ -1,0 +1,5 @@
+fastapi==0.168.4
+uvicorn==0.58.0
+esptool==4.14.0
+httpx2==2.18.2
+esp-idf-nvs-partition-gen==0.4.0
